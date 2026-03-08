@@ -1,0 +1,1 @@
+export { prisma } from "@aircraft-mx/db";
