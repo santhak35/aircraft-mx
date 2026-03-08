@@ -1,7 +1,24 @@
 {
   "name": "@aircraft-mx/db",
+  "version": "0.1.0",
   "private": true,
-  "version": "0.0.0",
-  "main": "index.ts",
-  "types": "index.ts"
+  "type": "module",
+  "exports": {
+    ".": "./src/client.ts"
+  },
+  "scripts": {
+    "prisma:generate": "prisma generate",
+    "prisma:migrate:deploy": "prisma migrate deploy",
+    "prisma:studio": "prisma studio"
+  },
+  "dependencies": {
+    "@prisma/client": "^7.4.2",
+    "@prisma/adapter-pg": "^7.4.2",
+    "dotenv": "^17.2.3",
+    "pg": "^8.16.3",
+    "prisma": "^7.4.2"
+  },
+  "devDependencies": {
+    "tsx": "^4.21.0"
+  }
 }

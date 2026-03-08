@@ -1,0 +1,67 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/client"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum OrganizationType {
+  OWNER
+  FLIGHT_SCHOOL
+  CLUB
+  SHOP
+}
+
+enum UserRole {
+  ORG_ADMIN
+  MECHANIC
+  IA
+  READ_ONLY
+}
+
+enum AircraftStatus {
+  ACTIVE
+  INACTIVE
+  SOLD
+}
+
+model Organization {
+  id        String           @id @default(cuid())
+  name      String
+  orgType   OrganizationType
+  createdAt DateTime         @default(now())
+
+  users     User[]
+  aircraft  Aircraft[]
+}
+
+model User {
+  id             String       @id @default(cuid())
+  email          String       @unique
+  fullName       String
+  role           UserRole
+  passwordHash   String?
+  isActive       Boolean      @default(true)
+  createdAt      DateTime     @default(now())
+
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  organizationId String
+}
+
+model Aircraft {
+  id                String         @id @default(cuid())
+  tailNumber        String
+  serialNumber      String?
+  manufacturer      String
+  model             String
+  yearOfManufacture Int?
+  status            AircraftStatus @default(ACTIVE)
+  createdAt         DateTime       @default(now())
+
+  organization      Organization   @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  organizationId    String
+
+  @@unique([organizationId, tailNumber])
+}
